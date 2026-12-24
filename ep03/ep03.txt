@@ -1,0 +1,50 @@
+AI-Assisted DevOps / SysAdmin / SRE 🚀
+Episode 03: Practical Usage & Safety Guardrails
+Missed the previous posts? Catch up from my profile.
+
+Execution Modes
+In day-to-day DevOps and SysAdmin tasks, there are two main ways to run GitHub Copilot CLI for real Ops work—without putting Production at risk:
+
+1. Interactive Mode (copilot)
+Best for: Live troubleshooting and multi-step investigations.
+Context retention: Keeps conversation context as you dig deeper into logs or configs.
+Safety Tip: Press Shift + Tab to switch to Plan Mode before changing anything.
+Best scenario: Investigating a failing service or debugging an unfamiliar error.
+
+2. Programmatic Mode (copilot -p "...")
+Best for: Quick one-liners, cron jobs, and shell scripts.
+Execution: Runs a single prompt, prints the result, and exits.
+Piping support: Supports piping command output directly into Copilot.
+
+Real-World Ops Examples
+Here are practical examples you can try today:
+
+Check memory & top consumers:
+copilot -p "Show memory usage in % and list top 10 memory-consuming processes" --allow-tool='shell(free)' --allow-tool='shell(ps)'
+
+Spot large old logs:
+copilot -p "Find log files in /var/log older than 7 days over 100MB" --allow-tool='shell(find)'
+
+Triage piped errors fast:
+dmesg -T --level=err,warn | copilot -p "Summarize any disk or kernel warnings"
+
+⚠️ The Ops Guardrail Rule
+Before You Run Anything in Production
+In the terminal, "suggest" and "execute" are one keystroke apart. Before letting AI near real servers, lock down 4 basics:
+1️⃣ Trusted Directories: Never launch copilot from $HOME or / — only from scoped project or workspace folders.
+2️⃣ Approval Prompts: Review every proposed command. Be careful with "Session Approve" on destructive tools like rm.
+3️⃣ Explicit Allow/Deny Flags: Whitelist safe read-only tools (--allow-tool='shell(df)') and hard-block risky ones (--deny-tool='shell(rm)' --deny-tool='shell(kill)').
+4️⃣ Local Sandboxing: Run /sandbox enable inside a session to restrict filesystem and network access.
+
+Resources & Next Steps
+🔗 I’ve added these Ep 03 examples and safe wrapper scripts to the GitHub Repository: https://lnkd.in/gQ2zAdNe
+
+🔥 What’s next?
+In Ep 04, we’ll dive deeper into Sandboxing & Context Management (/context, /compact) so long debugging sessions never lose track.
+
+Which Ops command would you automate first with copilot -p? Drop it in the comments!
+If you find this useful, a Like 👍 or Repost 🔄 keeps me motivated. Cheers! See you soon! 🙌
+
+#DevOps #SRE #SysAdmin #GitHubCopilot #CopilotCLI #AI #Automation #Kubernetes #InfrastructureAsCode
+
+
